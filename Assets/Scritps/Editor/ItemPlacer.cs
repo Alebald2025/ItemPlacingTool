@@ -77,39 +77,17 @@ public class ItemPlacer : EditorWindow
         Event currentEvent = Event.current;
         Ray ray = HandleUtility.GUIPointToWorldRay(currentEvent.mousePosition);
 
-        // ==================== GHOST (PREVIEW) ====================
-        if (Physics.Raycast(ray, out RaycastHit hit))
-        {
-            GameObject prefabActual = prefabs[prefabSeleccionado];
-            if (prefabActual != null)
-            {
-                Handles.color = new Color(0, 1, 1, 0.35f); // Cian transparente
-
-                MeshFilter meshFilter = prefabActual.GetComponentInChildren<MeshFilter>();
-
-                if (meshFilter != null && meshFilter.sharedMesh != null)
-                {
-                    Graphics.DrawMeshNow(meshFilter.sharedMesh, hit.point, Quaternion.identity);
-                }
-                else
-                {
-                    Handles.DrawWireCube(hit.point, Vector3.one * 0.7f);
-                }
-            }
-        }
-        // =======================================================
-
-        // CLICK para colocar
+        // Click iz para colocar
         if (currentEvent.type == EventType.MouseDown && currentEvent.button == 0)
         {
-            if (Physics.Raycast(ray, out hit))
+            if (Physics.Raycast(ray, out RaycastHit hit))
             {
                 ColocarPrefab(hit.point);
                 currentEvent.Use();
             }
         }
 
-        // DRAG para rotar
+        // DRAG para rotar el último objeto
         if (currentEvent.type == EventType.MouseDrag && currentEvent.button == 0 && lastInstantiated != null)
         {
             RotarUltimoObjeto();
